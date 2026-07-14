@@ -16,8 +16,10 @@ def stack_embeddings(embedding_dict: dict[str, np.ndarray], words: list[str]) ->
     Returns:
         np.ndarray of shape (seq_len, d_embed) where row i is embeddings[words[i]]
     """
-    # TODO: implement me
-    raise NotImplementedError
+    stacked_array = np.zeros((len(words), len(embedding_dict[words[0]])))
+    for word in words:
+        stacked_array[words.index(word)] = embedding_dict[word]
+    return stacked_array
 
 
 def project_qkv(
@@ -38,8 +40,10 @@ def project_qkv(
     Returns:
         (Q, K, V) each of shape (seq_len, d_qkv)
     """
-    # TODO: implement me
-    raise NotImplementedError
+    Q = np.dot(embeddings, W_Q)
+    K = np.dot(embeddings, W_K)
+    V = np.dot(embeddings, W_V)
+    return Q, K, V
 
 
 if __name__ == "__main__":
